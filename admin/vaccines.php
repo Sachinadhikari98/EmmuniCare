@@ -35,10 +35,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $name = trim($_POST['name'] ?? '');
                 $description = trim($_POST['description'] ?? '');
                 $recommendedAge = trim($_POST['recommended_age'] ?? '');
+
                 $doseNumber = filter_var(
                     $_POST['dose_number'] ?? null,
                     FILTER_VALIDATE_INT
                 );
+
                 $interval = filter_var(
                     $_POST['next_dose_interval'] ?? null,
                     FILTER_VALIDATE_INT
@@ -106,11 +108,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     throw new Exception("Invalid vaccine selected.");
                 }
 
-                $stmt = $conn->prepare("DELETE FROM vaccines WHERE id = ?");
+                $stmt = $conn->prepare(
+                    "DELETE FROM vaccines WHERE id = ?"
+                );
+
                 $stmt->bind_param("i", $id);
                 $stmt->execute();
 
                 if ($stmt->affected_rows === 0) {
+                    $stmt->close();
                     throw new Exception("Vaccine not found.");
                 }
 
@@ -136,7 +142,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $totalVaccines = 0;
 $multiDoseSchedules = 0;
 
-$result = $conn->query("SELECT COUNT(*) AS total FROM vaccines");
+$result = $conn->query(
+    "SELECT COUNT(*) AS total FROM vaccines"
+);
+
 if ($result) {
     $totalVaccines = (int)$result->fetch_assoc()['total'];
 }
@@ -196,92 +205,44 @@ function escape($value) {
 
 <div class="stitch-dashboard">
 
-    <!-- Sidebar -->
-    <aside class="stitch-sidebar">
+    <?php
+    $activePage = "vaccines";
+    require __DIR__ . "/sidebar.php";
+    ?>
 
-        <div class="stitch-sidebar-top">
-
-            <div class="stitch-brand">
-                <a href="../index.php" class="stitch-brand-link">
-
-                    <span class="stitch-brand-icon">
-                        <span class="material-symbols-outlined">health_and_safety</span>
-                    </span>
-
-                    <span class="stitch-brand-text">
-                        <strong>ImmuniCare</strong>
-                        <small>System Admin</small>
-                    </span>
-
-                </a>
-            </div>
-
-            <nav class="stitch-navigation">
-
-                <a href="dashboard.php" class="stitch-nav-link">
-                    <span class="material-symbols-outlined">dashboard</span>
-                    <span>Overview</span>
-                </a>
-
-                <a href="vaccines.php" class="stitch-nav-link active">
-                    <span class="material-symbols-outlined">vaccines</span>
-                    <span>Vaccine Inventory</span>
-                </a>
-
-                <a href="wards.php" class="stitch-nav-link">
-                    <span class="material-symbols-outlined">group</span>
-                    <span>Ward Staff</span>
-                </a>
-
-                <a href="appointments.php" class="stitch-nav-link">
-                    <span class="material-symbols-outlined">calendar_month</span>
-                    <span>Clinic Schedules</span>
-                </a>
-
-                <a href="reports.php" class="stitch-nav-link">
-                    <span class="material-symbols-outlined">child_care</span>
-                    <span>Reports</span>
-                </a>
-
-            </nav>
-
-        </div>
-
-        <div class="stitch-sidebar-bottom">
-
-            <div class="stitch-admin-info">
-                <strong><?= escape($adminName) ?></strong>
-                <small>System Administrator</small>
-            </div>
-
-            <a href="logout.php" class="stitch-nav-link">
-                <span class="material-symbols-outlined">logout</span>
-                <span>Sign Out</span>
-            </a>
-
-        </div>
-
-    </aside>
-
-    <!-- Main Workspace -->
     <div class="stitch-workspace">
 
-        <!-- Header -->
         <header class="stitch-header">
 
-            <div>
-                <h1>Vaccine Inventory</h1>
-                <p>Ward Vaccination Portal · <?= date("M d, Y") ?></p>
+            <div class="stitch-header-left">
+                <button
+                    type="button"
+                    id="admin-shared-open"
+                    class="admin-mobile-menu"
+                    aria-label="Open navigation menu"
+                    aria-controls="admin-shared-sidebar"
+                    aria-expanded="false"
+                >
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+
+                <div>
+                    <h1>Vaccine Inventory</h1>
+                    <p>Ward Vaccination Portal · <?= date("M d, Y") ?></p>
+                </div>
             </div>
 
-            <button type="button" id="open-add-vaccine" class="stitch-primary-btn">
+            <button
+                type="button"
+                id="open-add-vaccine"
+                class="stitch-primary-btn"
+            >
                 <span class="material-symbols-outlined">add</span>
                 Add Vaccine
             </button>
 
         </header>
 
-        <!-- Main Content -->
         <main class="stitch-main">
 
             <?php if ($message !== ""): ?>
@@ -290,51 +251,40 @@ function escape($value) {
                 </div>
             <?php endif; ?>
 
-            <!-- Summary Cards -->
             <section class="stitch-summary-grid">
 
                 <article class="stitch-summary-card">
-
                     <div class="stitch-summary-top">
                         <span>Registered Vaccines</span>
                         <span class="material-symbols-outlined">vaccines</span>
                     </div>
 
                     <p id="vaccine-count"><?= $totalVaccines ?></p>
-
                     <small>Stored in MySQL catalog</small>
-
                 </article>
 
                 <article class="stitch-summary-card">
-
                     <div class="stitch-summary-top">
                         <span>Multi-Dose Schedules</span>
                         <span class="material-symbols-outlined">calendar_month</span>
                     </div>
 
                     <p><?= $multiDoseSchedules ?></p>
-
                     <small>With next dose intervals</small>
-
                 </article>
 
                 <article class="stitch-summary-card">
-
                     <div class="stitch-summary-top">
                         <span>Age Coverage</span>
                         <span class="material-symbols-outlined">child_care</span>
                     </div>
 
                     <p>Catalog</p>
-
                     <small>Based on registered vaccine ages</small>
-
                 </article>
 
             </section>
 
-            <!-- Vaccine List -->
             <section class="stitch-vaccine-panel">
 
                 <div class="stitch-panel-heading">
@@ -389,7 +339,6 @@ function escape($value) {
                                     data-dose="<?= (int)$vaccine['dose_number'] ?>"
                                     data-interval="<?= (int)$vaccine['next_dose_interval'] ?>"
                                 >
-
                                     <td class="vaccine-name">
                                         <?= escape($vaccine['name']) ?>
                                     </td>
@@ -415,7 +364,6 @@ function escape($value) {
                                     </td>
 
                                     <td class="vaccine-actions">
-
                                         <button
                                             type="button"
                                             class="edit-vaccine-btn"
@@ -429,9 +377,7 @@ function escape($value) {
                                         >
                                             Delete
                                         </button>
-
                                     </td>
-
                                 </tr>
 
                             <?php endforeach; ?>
@@ -447,25 +393,20 @@ function escape($value) {
                         <?php endif; ?>
 
                         </tbody>
-
                     </table>
 
                 </div>
-
             </section>
 
         </main>
 
-        <!-- Footer -->
         <footer class="stitch-footer">
-            <p>© 2027 ImmuniCare</p>
+            <p>© <?= date("Y") ?> ImmuniCare</p>
             <p>Child Vaccination Management System</p>
         </footer>
 
     </div>
-
 </div>
-
 
 <!-- Add / Edit Vaccine Modal -->
 <div id="vaccine-modal" class="stitch-modal" hidden>
@@ -473,13 +414,15 @@ function escape($value) {
     <div class="stitch-modal-box">
 
         <div class="stitch-modal-heading">
-
             <h2 id="modal-title">Add Vaccine</h2>
 
-            <button type="button" id="close-vaccine-modal" class="stitch-close-btn">
+            <button
+                type="button"
+                id="close-vaccine-modal"
+                class="stitch-close-btn"
+            >
                 <span class="material-symbols-outlined">close</span>
             </button>
-
         </div>
 
         <form id="vaccine-form" method="POST" action="vaccines.php">
@@ -489,7 +432,6 @@ function escape($value) {
             <input type="hidden" name="vaccine_id" id="vaccine-edit-id" value="">
 
             <div class="stitch-form-group">
-
                 <label for="field-name">Vaccine Name</label>
 
                 <input
@@ -500,11 +442,9 @@ function escape($value) {
                     maxlength="100"
                     placeholder="Enter vaccine name"
                 >
-
             </div>
 
             <div class="stitch-form-group">
-
                 <label for="field-description">Description</label>
 
                 <textarea
@@ -514,13 +454,11 @@ function escape($value) {
                     required
                     placeholder="Enter vaccine description"
                 ></textarea>
-
             </div>
 
             <div class="stitch-form-grid">
 
                 <div class="stitch-form-group">
-
                     <label for="field-age">Recommended Age</label>
 
                     <input
@@ -531,11 +469,9 @@ function escape($value) {
                         maxlength="50"
                         placeholder="e.g. 2 months"
                     >
-
                 </div>
 
                 <div class="stitch-form-group">
-
                     <label for="field-dose">Dose Number</label>
 
                     <input
@@ -547,11 +483,9 @@ function escape($value) {
                         required
                         placeholder="e.g. 1"
                     >
-
                 </div>
 
                 <div class="stitch-form-group">
-
                     <label for="field-interval">Next Dose Interval (weeks)</label>
 
                     <input
@@ -563,13 +497,11 @@ function escape($value) {
                         required
                         placeholder="0 = None"
                     >
-
                 </div>
 
             </div>
 
             <div class="stitch-modal-actions">
-
                 <button
                     type="button"
                     id="cancel-vaccine-modal"
@@ -578,21 +510,14 @@ function escape($value) {
                     Cancel
                 </button>
 
-                <button
-                    type="submit"
-                    class="stitch-primary-btn"
-                >
+                <button type="submit" class="stitch-primary-btn">
                     Save Vaccine
                 </button>
-
             </div>
 
         </form>
-
     </div>
-
 </div>
-
 
 <!-- Delete Confirmation Modal -->
 <div id="delete-modal" class="stitch-modal" hidden>
@@ -612,7 +537,6 @@ function escape($value) {
             <input type="hidden" name="vaccine_id" id="delete-vaccine-id">
 
             <div class="stitch-modal-actions">
-
                 <button
                     type="button"
                     id="cancel-delete-btn"
@@ -624,16 +548,14 @@ function escape($value) {
                 <button type="submit" class="stitch-danger-btn">
                     Delete Vaccine
                 </button>
-
             </div>
 
         </form>
-
     </div>
-
 </div>
 
 <script src="../js/admin.js"></script>
+<script src="../js/admin-sidebar.js"></script>
 
 </body>
 </html>

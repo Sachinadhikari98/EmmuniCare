@@ -9,24 +9,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const passwordInput = document.getElementById("admin-password");
     const passwordIcon = document.getElementById("toggle-password-icon");
 
-    // Show and hide password
+    // Show and hide admin password
     if (toggleButton && passwordInput && passwordIcon) {
 
         toggleButton.addEventListener("click", function () {
 
             const isPassword = passwordInput.type === "password";
 
-            if (isPassword) {
-                passwordInput.type = "text";
-                passwordIcon.textContent = "visibility_off";
-                toggleButton.setAttribute("aria-label", "Hide password");
-                toggleButton.setAttribute("aria-pressed", "true");
-            } else {
-                passwordInput.type = "password";
-                passwordIcon.textContent = "visibility";
-                toggleButton.setAttribute("aria-label", "Show password");
-                toggleButton.setAttribute("aria-pressed", "false");
-            }
+            passwordInput.type = isPassword ? "text" : "password";
+
+            passwordIcon.textContent = isPassword
+                ? "visibility_off"
+                : "visibility";
+
+            toggleButton.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+
+            toggleButton.setAttribute(
+                "aria-pressed",
+                isPassword ? "true" : "false"
+            );
 
         });
 
@@ -34,12 +38,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-/* =========================================
-   IMMUNICARE - VACCINE INVENTORY
-========================================= */
+
+// ==========================================
+// IMMUNICARE - VACCINE INVENTORY
+// ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // Elements
     const searchInput = document.getElementById("vaccine-search");
     const vaccineTable = document.getElementById("vaccine-tbody");
 
@@ -47,6 +53,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const deleteModal = document.getElementById("delete-modal");
 
     const vaccineForm = document.getElementById("vaccine-form");
+    const deleteForm = document.getElementById("delete-form");
+
+    const addButton = document.getElementById("open-add-vaccine");
 
     const modalTitle = document.getElementById("modal-title");
     const editIdInput = document.getElementById("vaccine-edit-id");
@@ -60,39 +69,96 @@ document.addEventListener("DOMContentLoaded", function () {
     const deleteMessage = document.getElementById("delete-message");
     const deleteIdInput = document.getElementById("delete-vaccine-id");
 
-    if (!vaccineTable || !vaccineModal || !vaccineForm) {
+    const closeVaccineButton = document.getElementById("close-vaccine-modal");
+    const cancelVaccineButton = document.getElementById("cancel-vaccine-modal");
+    const cancelDeleteButton = document.getElementById("cancel-delete-btn");
+
+    let lastFocusedElement = null;
+
+    // Stop if this page does not contain vaccine inventory.
+    if (
+        !vaccineTable ||
+        !vaccineModal ||
+        !deleteModal ||
+        !vaccineForm
+    ) {
         return;
     }
 
-    // Open Add Vaccine Modal
-    const addButton = document.getElementById("open-add-vaccine");
+
+    // ==========================================
+    // VACCINE MODAL FUNCTIONS
+    // ==========================================
+
+    function openVaccineModal() {
+
+        vaccineModal.hidden = false;
+
+        if (nameInput) {
+            nameInput.focus();
+        }
+
+    }
+
+
+    function closeVaccineModal() {
+
+        vaccineModal.hidden = true;
+
+        if (lastFocusedElement) {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
+        }
+
+    }
+
+
+    // ==========================================
+    // ADD VACCINE
+    // ==========================================
 
     if (addButton) {
+
         addButton.addEventListener("click", function () {
 
+            lastFocusedElement = addButton;
+
             vaccineForm.reset();
+
             editIdInput.value = "";
 
             modalTitle.textContent = "Add Vaccine";
 
-            vaccineModal.hidden = false;
+            openVaccineModal();
 
-            nameInput.focus();
         });
+
     }
 
-    // Close Add/Edit Modal
-    function closeVaccineModal() {
-        vaccineModal.hidden = true;
+
+    // ==========================================
+    // CLOSE ADD / EDIT MODAL
+    // ==========================================
+
+    if (closeVaccineButton) {
+        closeVaccineButton.addEventListener(
+            "click",
+            closeVaccineModal
+        );
     }
 
-    document.getElementById("close-vaccine-modal")
-        .addEventListener("click", closeVaccineModal);
+    if (cancelVaccineButton) {
+        cancelVaccineButton.addEventListener(
+            "click",
+            closeVaccineModal
+        );
+    }
 
-    document.getElementById("cancel-vaccine-modal")
-        .addEventListener("click", closeVaccineModal);
 
-    // Edit Vaccine
+    // ==========================================
+    // EDIT VACCINE
+    // ==========================================
+
     vaccineTable.addEventListener("click", function (event) {
 
         const editButton = event.target.closest(".edit-vaccine-btn");
@@ -103,27 +169,64 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const row = editButton.closest("tr");
 
-        if (!row) {
+        if (!row || !row.dataset.id) {
             return;
         }
+
+        lastFocusedElement = editButton;
 
         modalTitle.textContent = "Edit Vaccine";
 
         editIdInput.value = row.dataset.id;
 
-        nameInput.value = row.dataset.name;
-        descriptionInput.value = row.dataset.description;
-        ageInput.value = row.dataset.age;
-        doseInput.value = row.dataset.dose;
-        intervalInput.value = row.dataset.interval;
+        nameInput.value = row.dataset.name || "";
+        descriptionInput.value = row.dataset.description || "";
+        ageInput.value = row.dataset.age || "";
+        doseInput.value = row.dataset.dose || "";
+        intervalInput.value = row.dataset.interval || "";
 
-        vaccineModal.hidden = false;
-
-        nameInput.focus();
+        openVaccineModal();
 
     });
 
-    // Delete Vaccine - Open Confirmation
+
+    // ==========================================
+    // DELETE MODAL FUNCTIONS
+    // ==========================================
+
+    function openDeleteModal() {
+
+        deleteModal.hidden = false;
+
+        const cancelButton = document.getElementById("cancel-delete-btn");
+
+        if (cancelButton) {
+            cancelButton.focus();
+        }
+
+    }
+
+
+    function closeDeleteModal() {
+
+        deleteModal.hidden = true;
+
+        if (deleteIdInput) {
+            deleteIdInput.value = "";
+        }
+
+        if (lastFocusedElement) {
+            lastFocusedElement.focus();
+            lastFocusedElement = null;
+        }
+
+    }
+
+
+    // ==========================================
+    // DELETE VACCINE - OPEN CONFIRMATION
+    // ==========================================
+
     vaccineTable.addEventListener("click", function (event) {
 
         const deleteButton = event.target.closest(".delete-vaccine-btn");
@@ -134,32 +237,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const row = deleteButton.closest("tr");
 
-        if (!row) {
+        if (!row || !row.dataset.id) {
             return;
         }
+
+        lastFocusedElement = deleteButton;
 
         deleteIdInput.value = row.dataset.id;
 
         deleteMessage.textContent =
             'Are you sure you want to delete "' +
-            row.dataset.name +
+            (row.dataset.name || "this vaccine") +
             '" from the vaccine catalog?';
 
-        deleteModal.hidden = false;
+        openDeleteModal();
 
     });
 
-    // Cancel Delete
-    document.getElementById("cancel-delete-btn")
-        .addEventListener("click", function () {
 
-            deleteModal.hidden = true;
+    // ==========================================
+    // CANCEL DELETE
+    // ==========================================
 
-            deleteIdInput.value = "";
+    if (cancelDeleteButton) {
 
-        });
+        cancelDeleteButton.addEventListener(
+            "click",
+            closeDeleteModal
+        );
 
-    // Close modal by clicking outside
+    }
+
+
+    // ==========================================
+    // CLOSE MODALS BY CLICKING OUTSIDE
+    // ==========================================
+
     vaccineModal.addEventListener("click", function (event) {
 
         if (event.target === vaccineModal) {
@@ -168,27 +281,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+
     deleteModal.addEventListener("click", function (event) {
 
         if (event.target === deleteModal) {
-            deleteModal.hidden = true;
+            closeDeleteModal();
         }
 
     });
 
-    // Close modal using Escape key
+
+    // ==========================================
+    // CLOSE MODALS USING ESCAPE
+    // ==========================================
+
     document.addEventListener("keydown", function (event) {
 
-        if (event.key === "Escape") {
+        if (event.key !== "Escape") {
+            return;
+        }
 
-            vaccineModal.hidden = true;
-            deleteModal.hidden = true;
+        if (!deleteModal.hidden) {
+
+            closeDeleteModal();
+
+        } else if (!vaccineModal.hidden) {
+
+            closeVaccineModal();
 
         }
 
     });
 
-    // Search Vaccines
+
+    // ==========================================
+    // SEARCH VACCINES
+    // ==========================================
+
     if (searchInput) {
 
         searchInput.addEventListener("input", function () {
@@ -197,9 +326,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 .toLowerCase()
                 .trim();
 
-            const rows = vaccineTable.querySelectorAll(
-                "tr[data-id]"
-            );
+            const rows = vaccineTable.querySelectorAll("tr[data-id]");
+
+            let visibleCount = 0;
 
             rows.forEach(function (row) {
 
@@ -207,15 +336,59 @@ document.addEventListener("DOMContentLoaded", function () {
                     row.dataset.name || ""
                 ).toLowerCase();
 
-                row.hidden = !vaccineName.includes(searchText);
+                const matches = vaccineName.includes(searchText);
+
+                row.hidden = !matches;
+
+                if (matches) {
+                    visibleCount++;
+                }
 
             });
+
+
+            // Display a message when no search results are found.
+            let noResultsRow = vaccineTable.querySelector(
+                ".vaccine-no-results"
+            );
+
+            if (visibleCount === 0 && rows.length > 0) {
+
+                if (!noResultsRow) {
+
+                    noResultsRow = document.createElement("tr");
+
+                    noResultsRow.className = "vaccine-no-results";
+
+                    const cell = document.createElement("td");
+
+                    cell.colSpan = 6;
+
+                    cell.textContent = "No matching vaccines found.";
+
+                    noResultsRow.appendChild(cell);
+
+                    vaccineTable.appendChild(noResultsRow);
+
+                }
+
+                noResultsRow.hidden = false;
+
+            } else if (noResultsRow) {
+
+                noResultsRow.hidden = true;
+
+            }
 
         });
 
     }
 
-    // Form validation before submitting to PHP
+
+    // ==========================================
+    // VACCINE FORM VALIDATION
+    // ==========================================
+
     vaccineForm.addEventListener("submit", function (event) {
 
         const name = nameInput.value.trim();
@@ -244,5 +417,31 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
+
+
+    // ==========================================
+    // DELETE FORM VALIDATION
+    // ==========================================
+
+    if (deleteForm) {
+
+        deleteForm.addEventListener("submit", function (event) {
+
+            const vaccineId = Number(deleteIdInput.value);
+
+            if (
+                !Number.isInteger(vaccineId) ||
+                vaccineId < 1
+            ) {
+
+                event.preventDefault();
+
+                alert("Invalid vaccine selected.");
+
+            }
+
+        });
+
+    }
 
 });
