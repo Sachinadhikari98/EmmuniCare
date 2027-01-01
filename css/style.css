@@ -737,3 +737,2355 @@ h1 {
   }
 
 }
+
+/*IMMUNICARE - ADMIN LOGIN PAGE */
+
+.admin-login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--light-surface);
+    color: var(--light-on-surface);
+}
+
+/* Header */
+
+.admin-login-header {
+    background: var(--light-surface-container-lowest);
+    border-bottom: 1px solid var(--light-outline-variant);
+}
+
+.admin-login-header-inner {
+    width: min(100% - 48px, 1152px);
+    height: 80px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.admin-brand-icon {
+    width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+    background: var(--light-primary);
+    color: white;
+}
+
+.admin-filled-icon {
+    font-variation-settings:
+        "FILL" 1,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+}
+
+.admin-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-brand-name {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    color: var(--light-on-surface);
+}
+
+.admin-brand-subtitle {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--light-on-surface-variant);
+}
+
+.admin-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    color: var(--light-primary);
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 120ms ease-out;
+}
+
+.admin-back-link:hover {
+    color: var(--light-primary-container);
+}
+
+.admin-back-link .material-symbols-outlined {
+    font-size: 20px;
+}
+
+
+/* Main Section */
+
+.admin-login-main {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 48px 24px;
+}
+
+.admin-login-container {
+    width: 100%;
+    max-width: 448px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+/* Login Card */
+
+.admin-login-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 32px;
+
+    background: var(--light-surface-container-lowest);
+
+    border: 1px solid var(--light-outline-variant);
+    border-radius: 12px;
+}
+
+
+/* Introduction */
+
+.admin-login-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-login-label {
+    align-self: flex-start;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 4px 16px;
+
+    border-radius: 999px;
+
+    background: var(--light-secondary-container);
+    color: var(--light-on-secondary-container);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+.admin-login-label .material-symbols-outlined {
+    font-size: 20px;
+}
+
+.admin-login-intro h1 {
+    margin: 0;
+
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -0.5px;
+
+    color: var(--light-on-surface);
+}
+
+.admin-login-intro p {
+    margin: 0;
+
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 15px;
+    line-height: 24px;
+
+    color: var(--light-on-surface-variant);
+}
+
+
+/* Form */
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-form-group label {
+    color: var(--light-on-surface);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+.admin-form-group input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+
+    padding: 0 16px;
+
+    border: 1px solid var(--light-outline-variant);
+    border-radius: 8px;
+
+    background: var(--light-surface-container-lowest);
+
+    color: var(--light-on-surface);
+
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border-color 120ms ease-out,
+        box-shadow 120ms ease-out;
+}
+
+.admin-form-group input::placeholder {
+    color: var(--light-on-surface-variant);
+    opacity: 0.8;
+}
+
+.admin-form-group input:focus {
+    border-color: var(--light-primary);
+    box-shadow: 0 0 0 1px var(--light-primary);
+}
+
+
+/* Password */
+
+.admin-password-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.admin-forgot-link {
+    color: var(--light-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-forgot-link:hover {
+    text-decoration: underline;
+}
+
+.admin-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.admin-password-wrapper input {
+    padding-right: 48px;
+}
+
+.admin-password-toggle {
+    position: absolute;
+    right: 6px;
+
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--light-on-surface-variant);
+
+    cursor: pointer;
+
+    transition:
+        background-color 120ms ease-out,
+        color 120ms ease-out;
+}
+
+.admin-password-toggle:hover {
+    background: var(--light-surface-container-low);
+    color: var(--light-on-surface);
+}
+
+.admin-password-toggle:focus-visible {
+    outline: 2px solid var(--light-primary);
+    outline-offset: 2px;
+}
+
+
+/* Remember Me */
+
+.admin-remember-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding-top: 4px;
+}
+
+.admin-remember-group input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: var(--light-primary);
+    cursor: pointer;
+}
+
+.admin-remember-group label {
+    color: var(--light-on-surface-variant);
+
+    font-size: 13px;
+    line-height: 20px;
+
+    cursor: pointer;
+}
+
+
+/* Login Button */
+
+.admin-login-button {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 8px;
+    padding: 12px 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--light-primary);
+    color: var(--light-on-primary);
+
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 120ms ease-out;
+}
+
+.admin-login-button:hover {
+    background: var(--light-primary-container);
+}
+
+.admin-login-button:focus-visible {
+    outline: 2px solid var(--light-primary);
+    outline-offset: 3px;
+}
+
+
+/* Other Portals */
+
+.admin-other-portals {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    font-size: 13px;
+}
+
+.admin-other-portals span {
+    color: var(--light-on-surface-variant);
+}
+
+.admin-ward-link,
+.admin-parent-link {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-ward-link {
+    color: var(--light-primary);
+}
+
+.admin-parent-link {
+    color: var(--light-tertiary);
+}
+
+.admin-ward-link:hover,
+.admin-parent-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Footer */
+
+.admin-login-footer {
+    background: var(--light-surface-container-lowest);
+    border-top: 1px solid var(--light-outline-variant);
+}
+
+.admin-footer-inner {
+    width: min(100% - 48px, 1152px);
+    margin: 0 auto;
+    padding: 24px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-footer-inner p {
+    margin: 0;
+
+    color: var(--light-on-surface-variant);
+
+    font-size: 13px;
+    line-height: 20px;
+}
+
+
+/* Admin Login Responsive Design */
+
+@media (max-width: 600px) {
+
+    .admin-login-header-inner {
+        width: calc(100% - 32px);
+        height: 72px;
+        gap: 12px;
+    }
+
+    .admin-brand-name {
+        font-size: 18px;
+    }
+
+    .admin-brand-subtitle {
+        font-size: 11px;
+    }
+
+    .admin-back-link {
+        font-size: 12px;
+    }
+
+    .admin-login-main {
+        padding: 32px 16px;
+    }
+
+    .admin-login-card {
+        padding: 24px 20px;
+        gap: 20px;
+    }
+
+    .admin-login-intro h1 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .admin-other-portals {
+        gap: 12px;
+    }
+
+    .admin-footer-inner {
+        width: calc(100% - 32px);
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .admin-back-link {
+        gap: 2px;
+        font-size: 11px;
+    }
+
+    .admin-back-link .material-symbols-outlined {
+        font-size: 17px;
+    }
+
+    .admin-login-card {
+        padding: 20px 16px;
+    }
+
+    .admin-other-portals {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* Admin Login Error Message */
+.admin-error-message {
+    background-color: #fdecec;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+/* 
+   ADMIN DASHBOARD
+ */
+
+.admin-dashboard-body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--surface, #F7FAF9);
+    color: var(--text, #181C1C);
+    font-family: "Instrument Sans", sans-serif;
+}
+
+.admin-dashboard,
+.admin-dashboard * {
+    box-sizing: border-box;
+}
+
+.admin-dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Sidebar */
+
+.admin-sidebar {
+    width: 256px;
+    min-width: 256px;
+    background: #FFFFFF;
+    border-right: 1px solid #BEC9C8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.admin-sidebar-brand {
+    height: 80px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #BEC9C8;
+}
+
+.admin-sidebar-brand .admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.admin-sidebar-brand .admin-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #005454;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-filled-icon {
+    font-variation-settings: 'FILL' 1;
+}
+
+.admin-sidebar-brand .admin-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-sidebar-brand .admin-brand-name {
+    color: #181C1C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.admin-sidebar-brand .admin-brand-subtitle {
+    color: #3E4948;
+    font-size: 12px;
+}
+
+/* Sidebar Navigation */
+
+.admin-sidebar-nav {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #3E4948;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav-link .material-symbols-outlined {
+    font-size: 22px;
+}
+
+.admin-nav-link:hover {
+    background: #F1F4F3;
+    color: #005454;
+}
+
+.admin-nav-link.active {
+    background: #CAE9E8;
+    color: #005454;
+}
+
+/* Sidebar Bottom */
+
+.admin-sidebar-bottom {
+    padding: 16px;
+    border-top: 1px solid #BEC9C8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-sidebar-user {
+    padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-sidebar-user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #181C1C;
+}
+
+.admin-sidebar-user-role {
+    font-size: 12px;
+    color: #3E4948;
+}
+
+.admin-logout-link:hover {
+    background: #FCECEC;
+    color: #BA1A1A;
+}
+
+/* Main Workspace */
+
+.admin-dashboard-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.admin-dashboard-header {
+    min-height: 80px;
+    padding: 16px 32px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.admin-dashboard-header h1 {
+    margin: 0 0 5px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.admin-dashboard-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #3E4948;
+}
+
+.admin-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    background: #005454;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s ease;
+}
+
+.admin-add-button:hover {
+    background: #0D6E6E;
+}
+
+/* Dashboard Content */
+
+.admin-dashboard-content {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Statistics */
+
+.admin-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-stat-card {
+    min-width: 0;
+    min-height: 150px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-stat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #3E4948;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-stat-heading .material-symbols-outlined {
+    color: #005454;
+    font-size: 23px;
+}
+
+.admin-stat-card h2 {
+    margin: 0;
+    color: #181C1C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.admin-stat-card p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 12px;
+}
+
+/* Dashboard Grid */
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.admin-dashboard-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.admin-panel-heading h2 {
+    margin: 0 0 6px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.admin-panel-heading p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 13px;
+}
+
+.admin-panel-heading a {
+    color: #005454;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-panel-heading a:hover {
+    text-decoration: underline;
+}
+
+/* Vaccine Table */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-dashboard-table th {
+    padding: 12px 10px;
+    border-bottom: 1px solid #BEC9C8;
+    color: #3E4948;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-dashboard-table td {
+    padding: 16px 10px;
+    border-bottom: 1px solid #EBEEEE;
+    color: #181C1C;
+    font-size: 13px;
+}
+
+.admin-dashboard-table .admin-empty-row {
+    padding: 28px 10px;
+    text-align: center;
+    color: #3E4948;
+}
+
+/* Ward Overview */
+
+.admin-ward-overview {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 0;
+}
+
+.admin-ward-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #CAE9E8;
+    color: #005454;
+}
+
+.admin-ward-icon .material-symbols-outlined {
+    font-size: 23px;
+}
+
+.admin-ward-description h3 {
+    margin: 0 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-ward-description p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-view-wards-button {
+    margin-top: auto;
+    padding: 12px 15px;
+    border: 1px solid #005454;
+    border-radius: 8px;
+    color: #005454;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.15s ease;
+}
+
+.admin-view-wards-button:hover {
+    background: #CAE9E8;
+}
+
+/* Footer */
+
+.admin-dashboard-footer {
+    min-height: 60px;
+    padding: 16px 32px;
+    background: #FFFFFF;
+    border-top: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.admin-dashboard-footer p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 12px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+
+    .admin-dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .admin-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .admin-dashboard-header,
+    .admin-dashboard-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-dashboard {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-sidebar-brand {
+        height: 65px;
+    }
+
+    .admin-sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-sidebar-bottom {
+        padding: 12px 16px;
+    }
+
+    .admin-dashboard-header {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .admin-dashboard-content {
+        padding: 20px;
+    }
+
+    .admin-dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard-footer {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================
+   IMMUNICARE ORIGINAL STITCH ADMIN DASHBOARD
+========================================= */
+
+.stitch-dashboard-body {
+    margin: 0;
+    min-height: 100vh;
+    background: #F7FAF9;
+    color: #181C1C;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+.stitch-dashboard,
+.stitch-dashboard * {
+    box-sizing: border-box;
+}
+
+.stitch-dashboard {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* SIDEBAR */
+
+.stitch-sidebar {
+    width: 256px;
+    min-width: 256px;
+    min-height: 100vh;
+    background: #FFFFFF;
+    border-right: 1px solid #BEC9C8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stitch-sidebar-top {
+    display: flex;
+    flex-direction: column;
+}
+
+.stitch-brand {
+    height: 80px;
+    padding: 0 24px;
+    border-bottom: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+}
+
+.stitch-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.stitch-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #005454;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stitch-brand-icon .material-symbols-outlined {
+    font-size: 23px;
+}
+
+.stitch-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stitch-brand-text strong {
+    color: #181C1C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stitch-brand-text small {
+    color: #3E4948;
+    font-size: 12px;
+}
+
+/* SIDEBAR NAVIGATION */
+
+.stitch-navigation {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stitch-nav-link {
+    min-height: 44px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+    color: #3E4948;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 120ms ease, color 120ms ease;
+}
+
+.stitch-nav-link .material-symbols-outlined {
+    font-size: 21px;
+}
+
+.stitch-nav-link:hover {
+    background: #F1F4F3;
+    color: #181C1C;
+}
+
+.stitch-nav-link.active {
+    background: #CAE9E8;
+    color: #005454;
+}
+
+/* SIDEBAR BOTTOM */
+
+.stitch-sidebar-bottom {
+    padding: 16px;
+    border-top: 1px solid #BEC9C8;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stitch-admin-profile {
+    padding: 4px 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stitch-admin-profile > .material-symbols-outlined {
+    font-size: 22px;
+    color: #005454;
+}
+
+.stitch-admin-profile div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stitch-admin-profile strong {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.stitch-admin-profile small {
+    font-size: 12px;
+    color: #3E4948;
+}
+
+.stitch-logout {
+    margin-top: 2px;
+}
+
+/* MAIN WORKSPACE */
+
+.stitch-workspace {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.stitch-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    min-height: 80px;
+    padding: 16px 32px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.stitch-header h1 {
+    margin: 0 0 4px;
+    color: #181C1C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.stitch-header p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 13px;
+}
+
+.stitch-add-button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #005454;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background 120ms ease;
+}
+
+.stitch-add-button:hover {
+    background: #0D6E6E;
+}
+
+.stitch-add-button .material-symbols-outlined {
+    font-size: 21px;
+}
+
+/* DASHBOARD CONTENT */
+
+.stitch-main {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* STATISTICS */
+
+.stitch-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.stitch-stat-card {
+    min-height: 150px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stitch-stat-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #3E4948;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stitch-stat-heading .material-symbols-outlined {
+    color: #005454;
+    font-size: 23px;
+}
+
+.stitch-stat-number {
+    margin: 0;
+    color: #181C1C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.stitch-stat-description {
+    margin: 0;
+    color: #3E4948;
+    font-size: 12px;
+}
+
+/* TWO-COLUMN DASHBOARD */
+
+.stitch-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* PANELS */
+
+.stitch-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.stitch-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.stitch-panel-heading h2 {
+    margin: 0 0 5px;
+    color: #181C1C;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.stitch-panel-heading p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.stitch-panel-heading > a {
+    color: #005454;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.stitch-panel-heading > a:hover {
+    text-decoration: underline;
+}
+
+/* VACCINE TABLE */
+
+.stitch-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.stitch-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.stitch-table thead {
+    border-bottom: 1px solid #BEC9C8;
+}
+
+.stitch-table th {
+    padding: 10px 12px;
+    color: #3E4948;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stitch-table th:first-child,
+.stitch-table td:first-child {
+    padding-left: 0;
+}
+
+.stitch-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #EBEEEE;
+    color: #181C1C;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.stitch-table td:first-child {
+    font-weight: 600;
+}
+
+.stitch-empty-message {
+    height: 100px;
+    text-align: center;
+    color: #3E4948 !important;
+    font-weight: 400 !important;
+}
+
+/* WARD LIST */
+
+.stitch-ward-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.stitch-ward-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #EBEEEE;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.stitch-ward-information {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stitch-ward-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 8px;
+    background: #CAE9E8;
+    color: #005454;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stitch-ward-icon .material-symbols-outlined {
+    font-size: 21px;
+}
+
+.stitch-ward-information div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stitch-ward-information strong {
+    color: #181C1C;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.stitch-ward-information small {
+    color: #3E4948;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.stitch-ward-doses {
+    color: #005454;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stitch-empty-wards {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3E4948;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* MANAGE WARDS BUTTON */
+
+.stitch-manage-wards {
+    min-height: 44px;
+    margin-top: auto;
+    padding: 10px 14px;
+    border: 1px solid #005454;
+    border-radius: 8px;
+    color: #005454;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 120ms ease;
+}
+
+.stitch-manage-wards:hover {
+    background: #F1F4F3;
+}
+
+/* FOOTER */
+
+.stitch-footer {
+    min-height: 58px;
+    padding: 14px 32px;
+    background: #FFFFFF;
+    border-top: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.stitch-footer p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .stitch-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stitch-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .stitch-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .stitch-brand {
+        padding: 0 16px;
+    }
+
+    .stitch-navigation {
+        padding: 12px;
+    }
+
+    .stitch-header {
+        padding: 16px 20px;
+    }
+
+    .stitch-main {
+        padding: 20px;
+    }
+
+    .stitch-footer {
+        padding: 14px 20px;
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .stitch-dashboard {
+        flex-direction: column;
+    }
+
+    .stitch-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .stitch-brand {
+        height: 65px;
+    }
+
+    .stitch-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stitch-sidebar-bottom {
+        display: none;
+    }
+
+    .stitch-header {
+        position: static;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .stitch-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .stitch-main {
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .stitch-panel {
+        padding: 16px;
+    }
+
+    .stitch-ward-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stitch-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================
+   IMMUNICARE - VACCINE INVENTORY
+========================================= */
+
+.stitch-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background: #F7FAF9;
+    color: #181C1C;
+    font-family: "Instrument Sans", sans-serif;
+}
+
+.stitch-sidebar {
+    width: 256px;
+    min-width: 256px;
+    background: #FFFFFF;
+    border-right: 1px solid #BEC9C8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stitch-brand {
+    height: 80px;
+    padding: 0 24px;
+    border-bottom: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+}
+
+.stitch-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #181C1C;
+}
+
+.stitch-brand-icon {
+    width: 36px;
+    height: 36px;
+    background: #005454;
+    color: #FFFFFF;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stitch-brand-icon span {
+    font-size: 23px;
+}
+
+.stitch-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stitch-brand-text strong {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 16px;
+}
+
+.stitch-brand-text small {
+    font-size: 12px;
+    color: #3E4948;
+}
+
+.stitch-navigation {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stitch-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #3E4948;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, color 0.15s;
+}
+
+.stitch-nav-link .material-symbols-outlined {
+    font-size: 21px;
+}
+
+.stitch-nav-link:hover {
+    background: #F1F4F3;
+    color: #181C1C;
+}
+
+.stitch-nav-link.active {
+    background: #CAE9E8;
+    color: #4D6969;
+}
+
+.stitch-sidebar-bottom {
+    padding: 16px;
+    border-top: 1px solid #BEC9C8;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stitch-admin-info {
+    padding: 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stitch-admin-info strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stitch-admin-info small {
+    font-size: 12px;
+    color: #3E4948;
+}
+
+/* Workspace */
+
+.stitch-workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.stitch-header {
+    min-height: 80px;
+    padding: 14px 32px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #BEC9C8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.stitch-header h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.stitch-header p {
+    font-size: 13px;
+    color: #3E4948;
+    margin: 0;
+}
+
+.stitch-primary-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    background: #005454;
+    color: #FFFFFF;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.stitch-primary-btn:hover {
+    background: #0D6E6E;
+}
+
+.stitch-primary-btn .material-symbols-outlined {
+    font-size: 20px;
+}
+
+/* Main */
+
+.stitch-main {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Summary cards */
+
+.stitch-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.stitch-summary-card {
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stitch-summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #3E4948;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stitch-summary-top .material-symbols-outlined {
+    color: #005454;
+    font-size: 23px;
+}
+
+.stitch-summary-card > p {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: #181C1C;
+}
+
+.stitch-summary-card > small {
+    color: #3E4948;
+    font-size: 13px;
+}
+
+/* Vaccine panel */
+
+.stitch-vaccine-panel {
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.stitch-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stitch-panel-heading h2 {
+    margin: 0 0 6px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.stitch-panel-heading p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stitch-search {
+    position: relative;
+    width: 270px;
+    max-width: 100%;
+}
+
+.stitch-search .material-symbols-outlined {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #3E4948;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+.stitch-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px 10px 38px;
+    border: 1px solid #BEC9C8;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #181C1C;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+.stitch-search input:focus {
+    border-color: #005454;
+    box-shadow: 0 0 0 2px rgba(0, 84, 84, 0.12);
+}
+
+/* Table */
+
+.stitch-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.stitch-vaccine-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.stitch-vaccine-table th {
+    padding: 12px 10px;
+    border-bottom: 1px solid #BEC9C8;
+    color: #3E4948;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+.stitch-vaccine-table td {
+    padding: 16px 10px;
+    border-bottom: 1px solid #EBEEEE;
+    font-size: 13px;
+    color: #181C1C;
+    vertical-align: middle;
+}
+
+.stitch-vaccine-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.stitch-vaccine-table .vaccine-name {
+    min-width: 170px;
+    font-weight: 600;
+}
+
+.stitch-vaccine-table .vaccine-description {
+    min-width: 220px;
+    max-width: 280px;
+    color: #3E4948;
+    line-height: 1.5;
+}
+
+.stitch-vaccine-table .vaccine-mono {
+    font-family: "Spline Sans Mono", monospace;
+    white-space: nowrap;
+}
+
+.stitch-vaccine-table .text-right {
+    text-align: right;
+}
+
+.stitch-vaccine-table .vaccine-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.edit-vaccine-btn,
+.delete-vaccine-btn {
+    border: none;
+    background: transparent;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.edit-vaccine-btn {
+    color: #005454;
+}
+
+.delete-vaccine-btn {
+    color: #BA1A1A;
+}
+
+.edit-vaccine-btn:hover,
+.delete-vaccine-btn:hover {
+    text-decoration: underline;
+}
+
+.empty-vaccine-row td {
+    text-align: center;
+    padding: 35px 15px;
+    color: #3E4948;
+}
+
+/* Footer */
+
+.stitch-footer {
+    padding: 17px 32px;
+    background: #FFFFFF;
+    border-top: 1px solid #BEC9C8;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.stitch-footer p {
+    margin: 0;
+    font-size: 13px;
+    color: #3E4948;
+}
+
+/* Modals */
+
+.stitch-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(24, 28, 28, 0.55);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.stitch-modal[hidden] {
+    display: none !important;
+}
+
+.stitch-modal-box {
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px solid #BEC9C8;
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.stitch-modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.stitch-modal-heading h2,
+.stitch-delete-box h2 {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.stitch-close-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #BEC9C8;
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: #3E4948;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stitch-close-btn:hover {
+    background: #F1F4F3;
+}
+
+#vaccine-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.stitch-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.stitch-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #181C1C;
+}
+
+.stitch-form-group input,
+.stitch-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #BEC9C8;
+    border-radius: 6px;
+    padding: 11px 12px;
+    background: #FFFFFF;
+    color: #181C1C;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.stitch-form-group textarea {
+    resize: vertical;
+}
+
+.stitch-form-group input:focus,
+.stitch-form-group textarea:focus {
+    border-color: #005454;
+    box-shadow: 0 0 0 2px rgba(0, 84, 84, 0.12);
+}
+
+.stitch-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.stitch-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.stitch-secondary-btn,
+.stitch-danger-btn {
+    border-radius: 6px;
+    padding: 10px 17px;
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stitch-secondary-btn {
+    border: 1px solid #BEC9C8;
+    background: #FFFFFF;
+    color: #181C1C;
+}
+
+.stitch-secondary-btn:hover {
+    background: #F1F4F3;
+}
+
+.stitch-danger-btn {
+    border: none;
+    background: #BA1A1A;
+    color: #FFFFFF;
+}
+
+.stitch-danger-btn:hover {
+    background: #93000A;
+}
+
+.stitch-delete-box {
+    max-width: 430px;
+}
+
+.stitch-delete-box > p {
+    margin: 0;
+    color: #3E4948;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Alert messages */
+
+.stitch-alert {
+    padding: 13px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.stitch-alert-success {
+    background: #CAE9E8;
+    color: #005454;
+    border: 1px solid #84D4D3;
+}
+
+.stitch-alert-error {
+    background: #FFDAD6;
+    color: #93000A;
+    border: 1px solid #BA1A1A;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .stitch-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .stitch-main {
+        padding: 24px;
+    }
+
+    .stitch-summary-grid {
+        gap: 15px;
+    }
+
+    .stitch-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .stitch-dashboard {
+        flex-direction: column;
+    }
+
+    .stitch-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .stitch-brand {
+        height: 65px;
+    }
+
+    .stitch-navigation {
+        padding: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stitch-sidebar-bottom {
+        display: none;
+    }
+
+    .stitch-header {
+        position: static;
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .stitch-header h1 {
+        font-size: 20px;
+    }
+
+    .stitch-header .stitch-primary-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .stitch-main {
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .stitch-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stitch-vaccine-panel {
+        padding: 16px;
+    }
+
+    .stitch-panel-heading {
+        align-items: stretch;
+    }
+
+    .stitch-search {
+        width: 100%;
+    }
+
+    .stitch-footer {
+        padding: 16px;
+    }
+
+    .stitch-modal-box {
+        padding: 20px;
+    }
+}
