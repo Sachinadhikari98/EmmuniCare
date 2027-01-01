@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS immunicare_parent; USE immunicare_parent;
+CREATE TABLE parents(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),email VARCHAR(150) UNIQUE,phone VARCHAR(15),password VARCHAR(255));
+CREATE TABLE children(id INT AUTO_INCREMENT PRIMARY KEY,parent_id INT NOT NULL,name VARCHAR(100),dob DATE,gender VARCHAR(10),FOREIGN KEY(parent_id) REFERENCES parents(id));
+CREATE TABLE wards(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),address VARCHAR(150),phone VARCHAR(20));
+CREATE TABLE vaccines(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(100),dose_number INT,recommended_age VARCHAR(30),due_after VARCHAR(20),girls_only TINYINT DEFAULT 0);
+CREATE TABLE appointments(id INT AUTO_INCREMENT PRIMARY KEY,child_id INT NOT NULL,ward_id INT NOT NULL,vaccine_id INT NOT NULL,appt_date DATE,status VARCHAR(20) DEFAULT 'Pending',
+FOREIGN KEY(child_id) REFERENCES children(id),FOREIGN KEY(ward_id) REFERENCES wards(id),FOREIGN KEY(vaccine_id) REFERENCES vaccines(id));
